@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import SEO from '@/components/common/SEO';
+import { buildBreadcrumbSchema, buildProjectsSchema } from '@/lib/seo';
 import Container from '@/components/common/Container';
 import SectionTitle from '@/components/common/SectionTitle';
 import ProjectCard from '@/components/cards/ProjectCard';
@@ -123,16 +124,24 @@ export default function Projects() {
 
   return (
     <>
-      <SEO 
-        title="Portfolio" 
-        description="A showcase of high-performance web applications, landing pages, and custom WordPress solutions developed by Himanshu Verma."
-        url="https://himanshuverma.dev/projects"
+      <SEO
+        title="Portfolio & Case Studies — Web Development Projects"
+        description="Explore web applications, React/Next.js dashboards, e-commerce stores, and custom WordPress solutions built by Senior Web Developer Himanshu Verma."
+        url="/projects"
+        structuredData={[
+          buildProjectsSchema(projects),
+          buildBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Projects', url: '/projects' },
+          ]),
+        ]}
       />
       
       <Container className="py-20">
         <SectionTitle 
           title="My Creative Works" 
-          subtitle="Portfolio" 
+          subtitle="Portfolio"
+          as="h1"
         />
 
 

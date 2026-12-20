@@ -19,6 +19,7 @@ const BlogCard = ({ post, index }) => {
                 src={post.image} 
                 alt={post.title}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100"
              />
              <div className="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-60" />
@@ -42,7 +43,9 @@ const BlogCard = ({ post, index }) => {
             </div>
             
             <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-accent-primary transition-colors leading-tight">
-              {post.title}
+              <Link href={`/blog/${post.slug}`} className="hover:text-accent-primary transition-colors">
+                {post.title}
+              </Link>
             </h3>
             
             <p className="text-slate-400 mb-8 flex-grow line-clamp-3">
@@ -59,6 +62,7 @@ const BlogCard = ({ post, index }) => {
               
               <Link 
                 href={`/blog/${post.slug}`}
+                aria-label={`Read article: ${post.title}`}
                 className="text-white hover:text-accent-primary transition-colors p-2 bg-white/5 rounded-lg group/btn"
               >
                 <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />

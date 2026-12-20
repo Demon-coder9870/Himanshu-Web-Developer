@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Calendar, Clock, ArrowLeft, User, Share2 } from 'lucide-react';
 import { Facebook, Twitter, Linkedin as LinkedinIcon } from '@/components/common/BrandIcons';
 import SEO from '@/components/common/SEO';
+import { buildBlogPostingSchema, buildBreadcrumbSchema } from '@/lib/seo';
 import Container from '@/components/common/Container';
 import BlogCard from '@/components/cards/BlogCard';
 import { blogs } from './index';
@@ -20,7 +21,27 @@ export default function BlogDetail({ post, relatedPosts }) {
 
   return (
     <>
-      <SEO title={post.title} description={post.excerpt} />
+      <SEO
+        title={post.title}
+        description={post.excerpt}
+        image={post.image}
+        imageAlt={post.title}
+        url={`/blog/${post.slug}`}
+        type="article"
+        publishedTime={post.date}
+        modifiedTime={post.date}
+        section={post.category}
+        author={post.author}
+        keywords={`${post.category}, ${post.title}, Himanshu Verma, Web Development`}
+        structuredData={[
+          buildBlogPostingSchema(post),
+          buildBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Blog', url: '/blog' },
+            { name: post.title, url: `/blog/${post.slug}` },
+          ]),
+        ]}
+      />
       
       <article className="py-20">
         <Container>
@@ -79,8 +100,12 @@ export default function BlogDetail({ post, relatedPosts }) {
                 <div className="flex items-center gap-4">
                    <span className="text-slate-500 text-xs font-bold uppercase tracking-widest hidden sm:block">Share:</span>
                    <div className="flex gap-2">
-                      {[Facebook, Twitter, LinkedinIcon].map((Icon, i) => (
-                        <button key={i} className="p-3 rounded-xl bg-white/5 hover:bg-accent-primary hover:text-dark transition-all duration-300">
+                      {[
+                        { Icon: Facebook, label: 'Share on Facebook' },
+                        { Icon: Twitter, label: 'Share on Twitter' },
+                        { Icon: LinkedinIcon, label: 'Share on LinkedIn' },
+                      ].map(({ Icon, label }, i) => (
+                        <button key={i} type="button" aria-label={label} className="p-3 rounded-xl bg-white/5 hover:bg-accent-primary hover:text-dark transition-all duration-300">
                           <Icon size={18} />
                         </button>
                       ))}
@@ -101,6 +126,8 @@ export default function BlogDetail({ post, relatedPosts }) {
                   src={post.image} 
                   alt={post.title}
                   fill
+                  preload
+                  sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-60" />

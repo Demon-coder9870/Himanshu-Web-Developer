@@ -25,15 +25,16 @@ const Footer = () => {
             </p>
             <div className="flex gap-4">
               {[
-                { Icon: Linkedin, href: profile.socials.linkedin },
-                { Icon: Twitter, href: profile.socials.twitter },
-                { Icon: Instagram, href: profile.socials.instagram },
-              ].map(({ Icon, href }, i) => (
+                { Icon: Linkedin, href: profile.socials.linkedin, label: 'LinkedIn profile' },
+                { Icon: Twitter, href: profile.socials.twitter, label: 'Twitter profile' },
+                { Icon: Instagram, href: profile.socials.instagram, label: 'Instagram profile' },
+              ].map(({ Icon, href, label }, i) => (
                 <a
                   key={i}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={label}
                   className="p-3 rounded-xl bg-white/5 hover:bg-accent-primary hover:text-dark transition-all duration-300"
                 >
                   <Icon size={20} />
@@ -107,7 +108,9 @@ const Footer = () => {
             © {new Date().getFullYear()} Himanshu Verma. All rights reserved.
           </p>
           <button
+            type="button"
             onClick={scrollToTop}
+            aria-label="Scroll back to top"
             className="flex items-center gap-2 text-slate-400 hover:text-accent-primary transition-colors text-sm group"
           >
             Back to top

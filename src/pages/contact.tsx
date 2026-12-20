@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { Linkedin, Twitter, Instagram } from '@/components/common/BrandIcons';
 import SEO from '@/components/common/SEO';
+import { buildBreadcrumbSchema, buildContactPageSchema } from '@/lib/seo';
 import Container from '@/components/common/Container';
 import SectionTitle from '@/components/common/SectionTitle';
 import ContactForm from '@/components/contact/ContactForm';
@@ -52,12 +53,24 @@ export default function Contact() {
 
   return (
     <>
-      <SEO title="Contact Me" />
+      <SEO
+        title="Contact Himanshu Verma — Hire a Senior Web Developer"
+        description="Get in touch with Himanshu Verma for freelance React, Next.js, or WordPress projects, performance audits, or full-time web development opportunities."
+        url="/contact"
+        structuredData={[
+          buildContactPageSchema(),
+          buildBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Contact', url: '/contact' },
+          ]),
+        ]}
+      />
       
       <Container className="py-20">
         <SectionTitle 
           title="Let's Build Something Great" 
-          subtitle="Get In Touch" 
+          subtitle="Get In Touch"
+          as="h1"
         />
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 mt-16 lg:mt-24 items-center">
@@ -109,15 +122,16 @@ export default function Contact() {
                 <h4 className="text-slate-400 font-bold mb-5 uppercase tracking-widest text-[11px]">Follow My Socials</h4>
                 <div className="flex gap-4">
                   {[
-                    { Icon: Linkedin, href: profile.socials.linkedin },
-                    { Icon: Twitter, href: profile.socials.twitter },
-                    { Icon: Instagram, href: profile.socials.instagram },
-                  ].map(({ Icon, href }, i) => (
+                    { Icon: Linkedin, href: profile.socials.linkedin, label: 'LinkedIn profile' },
+                    { Icon: Twitter, href: profile.socials.twitter, label: 'Twitter profile' },
+                    { Icon: Instagram, href: profile.socials.instagram, label: 'Instagram profile' },
+                  ].map(({ Icon, href, label }, i) => (
                     <a
                       key={i}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={label}
                       className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-white hover:bg-accent-primary hover:text-dark hover:-translate-y-1 transition-all duration-500"
                     >
                       <Icon size={20} />

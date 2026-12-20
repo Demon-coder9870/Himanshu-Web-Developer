@@ -8,7 +8,7 @@ import Button from '@/components/common/Button';
 export default function Custom404() {
   return (
     <>
-      <SEO title="Page Not Found" />
+      <SEO title="Page Not Found" noindex={true} />
       
       <div className="min-h-[80vh] flex items-center justify-center relative overflow-hidden">
         {/* Background Decorations */}

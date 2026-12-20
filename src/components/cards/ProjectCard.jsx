@@ -21,6 +21,7 @@ const ProjectCard = ({ project, index }) => {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`View live demo of ${project.title}`}
                 className="p-3 bg-white text-dark rounded-full hover:scale-110 transition-transform"
                 title="Live Demo"
               >
@@ -30,8 +31,9 @@ const ProjectCard = ({ project, index }) => {
             <div className="w-full h-full relative">
               <Image 
                 src={project.image} 
-                alt={project.title}
+                alt={`${project.title} — ${project.category} project by Himanshu Verma`}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-60" />

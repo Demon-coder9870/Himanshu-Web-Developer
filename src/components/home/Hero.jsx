@@ -86,14 +86,15 @@ const Hero = () => {
           <div className="flex items-center gap-8">
             <div className="flex gap-4">
               {[
-                { Icon: Linkedin, href: profile.socials.linkedin },
-                { Icon: Twitter, href: profile.socials.twitter },
-              ].map(({ Icon, href }, i) => (
+                { Icon: Linkedin, href: profile.socials.linkedin, label: 'LinkedIn profile' },
+                { Icon: Twitter, href: profile.socials.twitter, label: 'Twitter profile' },
+              ].map(({ Icon, href, label }, i) => (
                 <a
                   key={i}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={label}
                   className="p-3 rounded-xl bg-white/5 hover:bg-accent-primary hover:text-dark transition-all duration-300"
                 >
                   <Icon size={22} />
@@ -134,7 +135,7 @@ const Hero = () => {
                 
                 <div className="relative z-10 text-center">
                     <div className="w-40 h-40 rounded-full bg-dark border-4 border-accent-primary flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-500 shadow-neon overflow-hidden">
-                        <Image src="/profile.jpeg" alt={profile.name} width={160} height={160} className="object-cover w-full h-full" />
+                        <Image src="/profile.jpeg" alt={`${profile.name} — ${profile.role}`} width={160} height={160} preload sizes="160px" className="object-cover w-full h-full" />
                     </div>
                     <h3 className="text-2xl font-bold text-white mb-2">{profile.name}</h3>
                     <p className="text-accent-primary font-medium tracking-widest uppercase text-xs">Senior Web Dev</p>

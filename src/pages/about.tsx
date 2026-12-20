@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { Download, CheckCircle2, Award, Users, Coffee, Rocket } from 'lucide-react';
 import SEO from '@/components/common/SEO';
+import { buildBreadcrumbSchema, buildProfilePageSchema } from '@/lib/seo';
 import Container from '@/components/common/Container';
 import SectionTitle from '@/components/common/SectionTitle';
 import AnimatedSection from '@/components/common/AnimatedSection';
@@ -37,10 +39,17 @@ export default function About() {
 
   return (
     <>
-      <SEO 
-        title="About Me" 
-        description="Learn more about Himanshu Verma, a passionate Senior Web Developer based in Dehradun, specializing in MERN stack and high-impact digital solutions."
-        url="https://himanshuverma.dev/about"
+      <SEO
+        title="About Himanshu Verma — Senior Web Developer in Dehradun"
+        description="Learn more about Himanshu Verma, a Senior Web Developer in Dehradun with 5+ years of experience in React.js, Next.js, MERN stack, and WordPress."
+        url="/about"
+        structuredData={[
+          buildProfilePageSchema('/about', profile.socials),
+          buildBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'About', url: '/about' },
+          ]),
+        ]}
       />
       
       <Container className="py-20">
@@ -54,8 +63,8 @@ export default function About() {
           >
             <div className="aspect-square rounded-[3rem] bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 relative overflow-hidden p-12">
                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
-               <div className="w-full h-full border-4 border-white/10 rounded-[2rem] flex items-center justify-center overflow-hidden">
-                 <img src="/profile.jpeg" alt="Himanshu Verma" className="object-cover w-full h-full" />
+               <div className="relative w-full h-full border-4 border-white/10 rounded-[2rem] flex items-center justify-center overflow-hidden">
+                 <Image src="/profile.jpeg" alt="Himanshu Verma — Senior Web Developer in Dehradun" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                </div>
             </div>
             {/* Experience Badge */}
@@ -69,7 +78,8 @@ export default function About() {
             <SectionTitle 
               title="Himanshu Verma" 
               subtitle="The Person Behind The Code" 
-              align="left" 
+              align="left"
+              as="h1"
             />
             <p className="text-xl text-slate-300 leading-relaxed">
               I am a dedicated <span className="text-accent-primary font-bold">Web Developer</span> based in Dehradun, India. With a deep passion for UI/UX and clean architecture, I specialize in building high-performance web applications.

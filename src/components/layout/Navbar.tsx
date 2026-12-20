@@ -37,6 +37,7 @@ const Navbar = () => {
 
   return (
     <nav 
+      aria-label="Main navigation"
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
         scrolled ? 'py-4 bg-dark/80 backdrop-blur-xl border-b border-white/5 shadow-2xl' : 'py-8 bg-transparent'
       }`}
@@ -70,6 +71,9 @@ const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button 
+            type="button"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
             className="lg:hidden text-white p-2"
             onClick={() => setIsOpen(!isOpen)}
           >

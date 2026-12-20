@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Code, Layout, Smartphone, Zap, Search, PenTool, Terminal, Rocket, CheckCircle2, ShieldCheck, Clock, MessageSquareText } from 'lucide-react';
 import SEO from '@/components/common/SEO';
+import { SITE_CONFIG, buildPersonSchema, buildWebSiteSchema } from '@/lib/seo';
 import Container from '@/components/common/Container';
 import SectionTitle from '@/components/common/SectionTitle';
 import AnimatedSection from '@/components/common/AnimatedSection';
@@ -50,9 +52,14 @@ export default function Home() {
 
   return (
     <>
-      <SEO 
-        title="Home" 
-        image="/home_og_image_1778742077884.png"
+      <SEO
+        title={SITE_CONFIG.defaultTitle}
+        description={SITE_CONFIG.defaultDescription}
+        url="/"
+        structuredData={[
+          buildWebSiteSchema(),
+          buildPersonSchema(profile.socials),
+        ]}
       />
       
       <Hero />
@@ -76,7 +83,7 @@ export default function Home() {
               <div className="aspect-square rounded-3xl bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 flex items-center justify-center p-8 overflow-hidden group">
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20" />
                 <div className="relative z-10 w-full h-full border-2 border-white/5 rounded-2xl flex items-center justify-center overflow-hidden group-hover:scale-110 transition-transform duration-700">
-                  <img src="/profile.jpeg" alt={profile.name} className="object-cover w-full h-full" />
+                  <Image src="/profile.jpeg" alt={`${profile.name} — ${profile.role} based in Dehradun`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                 </div>
               </div>
               <div className="absolute bottom-4 right-4 z-20 glass-card p-6 md:p-8 rounded-3xl">

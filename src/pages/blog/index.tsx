@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search } from 'lucide-react';
 import SEO from '@/components/common/SEO';
+import { SITE_URL, buildBreadcrumbSchema } from '@/lib/seo';
 import Container from '@/components/common/Container';
 import SectionTitle from '@/components/common/SectionTitle';
 import BlogCard from '@/components/cards/BlogCard';
@@ -386,16 +387,34 @@ export default function Blog() {
 
   return (
     <>
-      <SEO 
-        title="Blog" 
-        description="Latest insights, tutorials, and articles on web development, React, Next.js, and modern UI/UX design by Himanshu Verma."
-        url="https://himanshuverma.dev/blog"
+      <SEO
+        title="Web Development Blog — React, Next.js, SEO & UI/UX"
+        description="Practical articles, tutorials, and guides on React.js, Next.js, WordPress, frontend performance, web accessibility, and SEO by Himanshu Verma."
+        url="/blog"
+        structuredData={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Blog',
+            name: 'Himanshu Verma Blog',
+            url: `${SITE_URL}/blog`,
+            description:
+              'Articles and insights on modern frontend development, React.js, Next.js, SEO, and UI/UX.',
+            author: {
+              '@id': `${SITE_URL}/#person`,
+            },
+          },
+          buildBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Blog', url: '/blog' },
+          ]),
+        ]}
       />
       
       <Container className="py-20">
         <SectionTitle 
           title="Insights & Thoughts" 
-          subtitle="My Blog" 
+          subtitle="My Blog"
+          as="h1"
         />
 
         {/* Search & Filters */}

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Download, Briefcase, GraduationCap, Code2, Award, Mail, Phone, MapPin } from 'lucide-react';
 import SEO from '@/components/common/SEO';
+import { buildBreadcrumbSchema, buildProfilePageSchema } from '@/lib/seo';
 import Container from '@/components/common/Container';
 import SectionTitle from '@/components/common/SectionTitle';
 import TimelineItem from '@/components/resume/TimelineItem';
@@ -136,11 +137,17 @@ export default function Resume() {
 
   return (
     <>
-      <SEO 
-        title="Resume"
-        description="Explore Himanshu Verma's professional background, work experience as a Senior Web Developer, technical skills, and educational qualifications."
-        url="https://himanshuverma.dev/resume"
-        image="/resume_og_image_1778742094574.png"
+      <SEO
+        title="Resume & Experience — Senior Web Developer"
+        description="Explore Himanshu Verma's resume, 5+ years of experience at Applaud Web Media and PEARL ORGANISATION, technical skills, certifications, and education."
+        url="/resume"
+        structuredData={[
+          buildProfilePageSchema('/resume', profile.socials),
+          buildBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Resume', url: '/resume' },
+          ]),
+        ]}
       />
       
       <Container className="py-20">
@@ -149,6 +156,7 @@ export default function Resume() {
             title="My Professional Path" 
             subtitle="Resume" 
             align="left"
+            as="h1"
           />
           <Button 
             size="md" 

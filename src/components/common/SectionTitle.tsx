@@ -4,9 +4,12 @@ interface SectionTitleProps {
   title: string;
   subtitle: string;
   align?: 'center' | 'left';
+  as?: 'h1' | 'h2';
 }
 
-const SectionTitle = ({ title, subtitle, align = 'center' }: SectionTitleProps) => {
+const SectionTitle = ({ title, subtitle, align = 'center', as = 'h2' }: SectionTitleProps) => {
+  const HeadingTag = as === 'h1' ? motion.h1 : motion.h2;
+
   return (
     <div className={`mb-12 ${align === 'center' ? 'text-center' : 'text-left'}`}>
       <motion.span
@@ -17,7 +20,7 @@ const SectionTitle = ({ title, subtitle, align = 'center' }: SectionTitleProps) 
       >
         {subtitle}
       </motion.span>
-      <motion.h2
+      <HeadingTag
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -25,7 +28,7 @@ const SectionTitle = ({ title, subtitle, align = 'center' }: SectionTitleProps) 
         className="text-3xl md:text-4xl font-bold text-white mb-4"
       >
         {title}
-      </motion.h2>
+      </HeadingTag>
       <motion.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}

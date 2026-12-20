@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import SEO from '@/components/common/SEO';
+import { buildBreadcrumbSchema, buildServicesSchema } from '@/lib/seo';
 import Container from '@/components/common/Container';
 import SectionTitle from '@/components/common/SectionTitle';
 import ServiceCard from '@/components/cards/ServiceCard';
@@ -80,16 +81,24 @@ export default function Services() {
 
   return (
     <>
-      <SEO 
-        title="Services" 
-        description="Professional web development services including React, Next.js, WordPress, and Performance Optimization by Himanshu Verma."
-        url="https://himanshuverma.dev/services"
+      <SEO
+        title="Web Development Services — React, Next.js & WordPress"
+        description="Professional frontend, React.js, Next.js, WordPress, landing page, UI/UX redesign, and Core Web Vitals SEO optimization services by Himanshu Verma."
+        url="/services"
+        structuredData={[
+          buildServicesSchema(services),
+          buildBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Services', url: '/services' },
+          ]),
+        ]}
       />
       
       <Container className="py-20">
         <SectionTitle 
           title="Professional Solutions" 
-          subtitle="Services I Offer" 
+          subtitle="Services I Offer"
+          as="h1"
         />
         
         <p className="text-slate-400 text-center max-w-3xl mx-auto mb-20 text-lg">
