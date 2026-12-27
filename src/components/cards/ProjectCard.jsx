@@ -13,7 +13,7 @@ const ProjectCard = ({ project, index }) => {
       transition={{ delay: index * 0.1 }}
     >
       <TiltCard className="h-full">
-        <div className="glass-card rounded-2xl overflow-hidden flex flex-col h-full group">
+        <article className="glass-card rounded-2xl overflow-hidden flex flex-col h-full group">
           {/* Image */}
           <div className="relative h-64 overflow-hidden">
             <div className="absolute inset-0 bg-accent-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center gap-4">
@@ -72,7 +72,7 @@ const ProjectCard = ({ project, index }) => {
               </a>
             </div>
           </div>
-        </div>
+        </article>
       </TiltCard>
     </motion.div>
   );

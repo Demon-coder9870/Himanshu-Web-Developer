@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import * as Icons from 'lucide-react';
 import TiltCard from '../effects/TiltCard';
@@ -43,10 +44,14 @@ const ServiceCard = ({ service, index }) => {
           
           <div className="mt-auto">
             <div className="w-full h-px bg-white/10 mb-6" />
-            <button className="text-white font-bold text-sm hover:text-accent-primary transition-colors flex items-center gap-2 group/btn">
+            <Link
+              href="/contact"
+              aria-label={`Inquire about ${service.title}`}
+              className="text-white font-bold text-sm hover:text-accent-primary transition-colors flex items-center gap-2 group/btn"
+            >
               Learn More
               <Icons.ChevronRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
-            </button>
+            </Link>
           </div>
         </div>
       </TiltCard>

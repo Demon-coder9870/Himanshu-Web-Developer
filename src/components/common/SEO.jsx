@@ -3,7 +3,6 @@ import {
   SITE_CONFIG,
   normalizeCanonicalUrl,
   toAbsoluteUrl,
-  toIsoDate,
 } from '@/lib/seo';
 
 const SEO = ({
@@ -15,9 +14,6 @@ const SEO = ({
   type = 'website',
   keywords = '',
   noindex = false,
-  publishedTime = '',
-  modifiedTime = '',
-  section = '',
   author = '',
   structuredData = null,
 }) => {
@@ -31,7 +27,8 @@ const SEO = ({
   const canonicalUrl = normalizeCanonicalUrl(url);
   const usingDefaultImage = !image;
   const pageImage = toAbsoluteUrl(image || SITE_CONFIG.defaultImage);
-  const pageImageAlt = imageAlt || (usingDefaultImage ? SITE_CONFIG.defaultImageAlt : fullTitle);
+  const pageImageAlt =
+    imageAlt || (usingDefaultImage ? SITE_CONFIG.defaultImageAlt : fullTitle);
   const pageKeywords = Array.isArray(keywords)
     ? keywords.join(', ')
     : keywords || SITE_CONFIG.keywords.join(', ');
@@ -39,14 +36,14 @@ const SEO = ({
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-  const isoPublished = toIsoDate(publishedTime);
-  const isoModified = toIsoDate(modifiedTime) || isoPublished;
-
   const schemas = Array.isArray(structuredData)
     ? structuredData.filter(Boolean)
     : structuredData
       ? [structuredData]
       : [];
+
+  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
   return (
     <Head>
@@ -85,20 +82,6 @@ const SEO = ({
         />
       )}
 
-      {/* Article metadata for blog posts */}
-      {type === 'article' && isoPublished && (
-        <meta property="article:published_time" content={isoPublished} key="article:published_time" />
-      )}
-      {type === 'article' && isoModified && (
-        <meta property="article:modified_time" content={isoModified} key="article:modified_time" />
-      )}
-      {type === 'article' && (author || SITE_CONFIG.author) && (
-        <meta property="article:author" content={author || SITE_CONFIG.author} key="article:author" />
-      )}
-      {type === 'article' && section && (
-        <meta property="article:section" content={section} key="article:section" />
-      )}
-
       {/* Twitter / X */}
       <meta name="twitter:card" content="summary_large_image" key="twitter:card" />
       <meta name="twitter:title" content={fullTitle} key="twitter:title" />
@@ -111,7 +94,14 @@ const SEO = ({
 
       {/* Icons & Manifest */}
       <link rel="icon" href="/favicon.ico" sizes="any" key="icon" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" key="apple-touch-icon" />
       <link rel="manifest" href="/site.webmanifest" key="manifest" />
+      {googleVerification && (
+        <meta name="google-site-verification" content={googleVerification} key="google-site-verification" />
+      )}
+      {bingVerification && (
+        <meta name="msvalidate.01" content={bingVerification} key="msvalidate.01" />
+      )}
 
       {/* Structured Data (JSON-LD) */}
       {schemas.map((schema, index) => (

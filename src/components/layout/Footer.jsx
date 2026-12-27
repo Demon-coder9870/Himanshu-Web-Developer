@@ -47,7 +47,7 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-bold text-xl mb-8">Quick Links</h4>
             <ul className="space-y-4">
-              {['Home', 'About', 'Projects', 'Services', 'Resume', 'Blog', 'Contact'].map((item) => (
+              {['Home', 'About', 'Projects', 'Services', 'Resume', 'Contact'].map((item) => (
                 <li key={item}>
                   <Link href={item === 'Home' ? '/' : `/${item.toLowerCase()}`} className="text-slate-400 hover:text-accent-primary transition-colors">
                     {item}
@@ -71,8 +71,10 @@ const Footer = () => {
                 'UI/UX Design',
                 'SEO Optimization'
               ].map((item) => (
-                <li key={item} className="text-slate-400 text-sm">
-                  {item}
+                <li key={item}>
+                  <Link href="/services" className="text-slate-400 hover:text-accent-primary transition-colors text-sm">
+                    {item}
+                  </Link>
                 </li>
               ))}
             </ul>

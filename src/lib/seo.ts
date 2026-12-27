@@ -105,13 +105,6 @@ export function getRealSocialUrls(socials?: Record<string, string>): string[] {
   });
 }
 
-export function toIsoDate(dateStr?: string): string | undefined {
-  if (!dateStr) return undefined;
-  const parsed = Date.parse(dateStr);
-  if (Number.isNaN(parsed)) return undefined;
-  return new Date(parsed).toISOString();
-}
-
 export interface BreadcrumbItem {
   name: string;
   url: string;
@@ -267,45 +260,6 @@ export function buildProjectsSchema(
         },
       })),
     },
-  };
-}
-
-export function buildBlogPostingSchema(post: {
-  title: string;
-  slug: string;
-  excerpt: string;
-  image?: string;
-  date?: string;
-  author?: string;
-  category?: string;
-  readTime?: string;
-}) {
-  const postUrl = normalizeCanonicalUrl(`/blog/${post.slug}`);
-  const isoDate = toIsoDate(post.date);
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.excerpt,
-    image: post.image ? [toAbsoluteUrl(post.image)] : [toAbsoluteUrl(SITE_CONFIG.defaultImage)],
-    url: postUrl,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': postUrl,
-    },
-    ...(isoDate ? { datePublished: isoDate, dateModified: isoDate } : {}),
-    author: {
-      '@type': 'Person',
-      name: post.author || SITE_CONFIG.author,
-      url: `${SITE_URL}/about`,
-    },
-    publisher: {
-      '@type': 'Person',
-      name: SITE_CONFIG.author,
-      url: `${SITE_URL}/`,
-    },
-    articleSection: post.category,
-    inLanguage: 'en',
   };
 }
 

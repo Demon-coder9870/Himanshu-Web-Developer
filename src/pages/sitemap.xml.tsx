@@ -1,10 +1,8 @@
 import type { GetServerSideProps } from 'next';
-import { SITE_URL, toIsoDate } from '@/lib/seo';
-import { blogs } from './blog/index';
+import { SITE_URL } from '@/lib/seo';
 
 interface SitemapEntry {
   loc: string;
-  lastmod?: string;
   changefreq: string;
   priority: string;
 }
@@ -20,16 +18,13 @@ function escapeXml(value: string): string {
 
 function buildSitemapXml(entries: SitemapEntry[]): string {
   const urls = entries
-    .map((entry) => {
-      const lastmodTag = entry.lastmod
-        ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`
-        : '';
-      return `  <url>
-    <loc>${escapeXml(entry.loc)}</loc>${lastmodTag}
+    .map(
+      (entry) => `  <url>
+    <loc>${escapeXml(entry.loc)}</loc>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
-  </url>`;
-    })
+  </url>`
+    )
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -45,18 +40,10 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     { loc: `${SITE_URL}/projects`, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_URL}/services`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${SITE_URL}/resume`, changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.8' },
     { loc: `${SITE_URL}/contact`, changefreq: 'monthly', priority: '0.7' },
   ];
 
-  const blogEntries: SitemapEntry[] = blogs.map((post) => ({
-    loc: `${SITE_URL}/blog/${post.slug}`,
-    lastmod: toIsoDate(post.date)?.split('T')[0],
-    changefreq: 'monthly',
-    priority: '0.7',
-  }));
-
-  const xml = buildSitemapXml([...staticPages, ...blogEntries]);
+  const xml = buildSitemapXml(staticPages);
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader(

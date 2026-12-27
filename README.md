@@ -47,7 +47,6 @@ All the content of the website is managed through the data files in `src/data/`:
 - **Services**: `src/data/services.js`
 - **Experience**: `src/data/experience.js`
 - **Education**: `src/data/education.js`
-- **Blogs**: `src/data/blogs.js`
 - **Testimonials**: `src/data/testimonials.js`
 
 ## Deployment

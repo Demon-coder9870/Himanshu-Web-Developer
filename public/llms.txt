@@ -1,0 +1,24 @@
+# Himanshu Verma — Senior Web Developer
+
+> Senior Web Developer based in Dehradun, Uttarakhand, India with 5+ years of experience building fast, accessible, SEO-optimized web applications using React.js, Next.js, the MERN stack, and WordPress. Delivered 50+ projects for 30+ clients.
+
+## Key Information
+- Name: Himanshu Verma
+- Role: Senior Web Developer (Full-Stack Specialist & UI/UX Expert)
+- Location: Dehradun, Uttarakhand, India
+- Current Company: Applaud Web Media Pvt. Ltd.
+- Education: B.Sc. in Information Technology, Shri Guru Ram Rai Institute Of Technology & Science
+- Email: himanshuwebdevelopers@gmail.com
+- Phone / WhatsApp: +91 98709 05707
+- Website: https://himanshuverma.dev/
+
+## Main Pages
+- [Home](https://himanshuverma.dev/): Overview, stats, featured projects, services, and working process.
+- [About](https://himanshuverma.dev/about): Background, education, work philosophy, and full technical skills.
+- [Projects](https://himanshuverma.dev/projects): Portfolio case studies including Aplu, Hollywood66, Wizam, IndiasPortal, NoroPay, Soulmate Mattress, 2CentCapital, and GetDNS.
+- [Services](https://himanshuverma.dev/services): Frontend development, Next.js & React, WordPress/Elementor/WooCommerce, landing pages, UI/UX redesign, Figma to React/HTML, Core Web Vitals & SEO audits, deployment & maintenance.
+- [Resume](https://himanshuverma.dev/resume): Work history, education, skills, and certifications.
+- [Contact](https://himanshuverma.dev/contact): Hire Himanshu Verma for freelance or full-time opportunities.
+
+## Discovery
+- [XML Sitemap](https://himanshuverma.dev/sitemap.xml)
